@@ -1,31 +1,25 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Blooket</title>
-    <style>
-        body { background: #121212; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-        .btn {
-            display: inline-block;
-            width: 80px;
-            height: 50px;
-            background: #3498db;
-            border-radius: 12px;
-            cursor: move;
-            border: 2px solid white;
-            box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
-        }
-        p { margin-top: 20px; color: #888; }
-        kbd { background: #333; padding: 3px 5px; border-radius: 4px; color: white; }
-    </style>
+<style>
+body { background: #121212; color: white; font-family: sans-serif; text-align: center; padding-top: 100px; }
+.box {
+    width: 80px; height: 50px; background-color: #3498db;
+    border-radius: 12px; cursor: move; border: 2px solid rgba(255,255,255,0.5);
+}
+</style>
 </head>
 <body>
 
-    <h2>Drag the Blue Box</h2>
-    
-    <!-- The Bookmarklet (Invisible Name) -->
-    <a class="btn" href="javascript:(async()=>{if(location.host!='www.blooket.com'&&!confirm('⚠️ Run anyway?'))return;try{let r=await fetch('https://cdn.jsdelivr.net/gh/AlwaysAdvancing/Blooket-Fun-Fishing/Main-Menu.js',{cache:'no-store'});eval(await r.text())}catch(e){alert('❌ Error')}})()">&#8203;</a>
+<h2>Drag blue box to bookmarks bar</h2>
+<p>Open <b>Blooket.com</b> FIRST, then click it.</p>
 
-    <p>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> to see your bar.</p>
+<!-- THE ONLY CODE THAT WORKS ON BLOOKET -->
+<a class="box" href="javascript:void((function(){var d=document;var s=d.createElement('script');s.setAttribute('src','https://cdn.jsdelivr.net/gh/AlwaysAdvancing/Blooket-Fun-Fishing/Main-Menu.js');d.body.appendChild(s)})())">&#8203;</a>
+
+<p style="color:#555; font-size:12px; margin-top:30px;">
+Note: Must be on Blooket.com for this one to stick!
+</p>
 
 </body>
 </html>
