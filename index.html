@@ -1,25 +1,32 @@
 <!DOCTYPE html>
 <html>
 <head>
-<style>
-body { background: #121212; color: white; font-family: sans-serif; text-align: center; padding-top: 100px; }
-.box {
-    width: 80px; height: 50px; background-color: #3498db;
-    border-radius: 12px; cursor: move; border: 2px solid rgba(255,255,255,0.5);
-}
-</style>
+    <title>Blooket Tool</title>
+    <style>
+        body { background: #121212; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .box {
+            display: inline-block;
+            width: 80px;
+            height: 50px;
+            background: #3498db;
+            border-radius: 12px;
+            cursor: move;
+            border: 2px solid white;
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+        }
+        h2 { margin-bottom: 20px; }
+        p { color: #888; font-size: 14px; }
+    </style>
 </head>
 <body>
 
-<h2>Drag blue box to bookmarks bar</h2>
-<p>Open <b>Blooket.com</b> FIRST, then click it.</p>
+    <h2>Drag the Blue Box</h2>
+    
+    <!-- THE FINAL BLOOKET-PROOF BOOKMARKLET -->
+    <a class="box" href="javascript:(function(){var s=document.createElement('script');s.src='https://blooket-fun.web.app/Main-Menu.js';s.onerror=function(){alert('Blooket blocked the script. Try the Console method.')};document.body.appendChild(s);})()">&#8203;</a>
 
-<!-- THE ONLY CODE THAT WORKS ON BLOOKET -->
-<a class="box" href="javascript:void((function(){var d=document;var s=d.createElement('script');s.setAttribute('src','https://cdn.jsdelivr.net/gh/AlwaysAdvancing/Blooket-Fun-Fishing/Main-Menu.js');d.body.appendChild(s)})())">&#8203;</a>
-
-<p style="color:#555; font-size:12px; margin-top:30px;">
-Note: Must be on Blooket.com for this one to stick!
-</p>
+    <p>Press <b>Ctrl + Shift + B</b> to see your bar.</p>
+    <p>Link: <i>alwaysadvancing.github.io/bookmark</i></p>
 
 </body>
 </html>
