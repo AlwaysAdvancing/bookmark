@@ -1,0 +1,11 @@
+<!-- This creates the draggable button -->
+<a id="bookmarklet" 
+   style="display: inline-block; padding: 10px 20px; background-color: #3498db; color: white; text-decoration: none; border-radius: 5px; font-family: sans-serif; cursor: move; font-weight: bold;" 
+   href="javascript:(function()%7B(async%20()%20%3D%3E%20%7Bif%20(window.location.host%20!%3D%3D%20'www.blooket.com')%20%7Bif%20(!confirm('%E2%9A%A0%EF%B8%8F%20Run%20on%20Blooket%3F'))return%3B%7Dtry%20%7Bconst%20res%20%3D%20await%20fetch('https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FAlwaysAdvancing%2FBlooket-Fun-Fishing%2FMain-Menu.js'%2C%7Bcache%3A'no-store'%7D)%3Bconst%20s%20%3D%20await%20res.text()%3Beval(s)%3B%7Dcatch(e)%7Balert('%E2%9D%8C%20Error')%3B%7D%7D)()%3B%7D)()%3B">
+   &#8203; <!-- This is the "invisible" character that names the bookmark -->
+   DRAG ME
+</a>
+
+<p style="font-family: sans-serif; font-size: 12px; color: #666;">
+   (When you drag this to your bar, it will have no name)
+</p>
