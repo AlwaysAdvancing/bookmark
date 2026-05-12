@@ -1,60 +1,51 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Blooket Fun Fishing Installer</title>
+    <title>Blooket Fun Fishing | Installer</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .container {
-            text-align: center;
-            padding: 40px;
-            background: #1e1e1e;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
+        body { font-family: 'Segoe UI', sans-serif; background: #0a0a0a; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        .container { text-align: center; padding: 40px; background: #161616; border-radius: 20px; box-shadow: 0 0 30px rgba(255,0,0,0.1); border: 1px solid #333; }
         .bookmark-btn {
-            display: inline-block;
-            padding: 15px 30px;
-            background-color: #3498db;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            cursor: move;
-            transition: transform 0.2s, background 0.2s;
-            border: 2px dashed rgba(255,255,255,0.3);
+            display: inline-block; padding: 18px 35px; background: #b11d1d; color: white;
+            text-decoration: none; font-weight: bold; border-radius: 4px; font-size: 1.3rem;
+            cursor: move; transition: 0.3s; border: 2px solid #ff4d4d;
+            box-shadow: 0 0 15px rgba(177, 29, 29, 0.4);
         }
-        .bookmark-btn:hover {
-            background-color: #2980b9;
-            transform: scale(1.05);
-        }
-        p {
-            color: #ccc;
-            margin-top: 20px;
-        }
+        .bookmark-btn:hover { background: #ff0000; transform: scale(1.05); box-shadow: 0 0 25px rgba(255, 0, 0, 0.6); }
+        p { color: #888; margin-top: 25px; }
+        .sukuna-preview { color: #ff4d4d; font-family: 'Courier New', Courier, monospace; font-size: 0.8rem; margin-bottom: 10px; opacity: 0.6; }
     </style>
 </head>
 <body>
 
     <div class="container">
+        <div class="sukuna-preview">領域展開: 楽しい釣り</div>
         <h1>Fun Fishing Installer</h1>
         <p>Drag the button below to your Bookmarks Bar:</p>
         
-        <!-- THE BOOKMARKLET START -->
+        <!-- THE BOOKMARKLET -->
         <a class="bookmark-btn" href="javascript:(async () => {
             const RAW_URL = 'https://raw.githubusercontent.com/AlwaysAdvancing/Blooket-Fun-Fishing/refs/heads/main/Main-Menu.js';
             const isB = window.location.hostname.endsWith('blooket.com');
-            
+
+            const expandDomain = () => {
+                const s = document.createElement('style');
+                s.textContent = `
+                    @keyframes slash { 0% { width: 0; opacity: 1; } 50% { width: 100%; opacity: 1; } 100% { width: 100%; opacity: 0; } }
+                    @keyframes eyeReveal { 0% { transform: scaleX(0); opacity: 0; } 20% { transform: scaleX(1); opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+                    @keyframes bgFlash { 0% { background: #000; } 10% { background: #600; } 100% { background: transparent; } }
+                    .dm-ov { position:fixed; inset:0; z-index:9999999; display:flex; align-items:center; justify-content:center; pointer-events:none; font-family:serif; animation: bgFlash 1.5s forwards; }
+                    .dm-eye { position:absolute; width:100%; height:120px; background:#000; border-top:4px solid #ff0000; border-bottom:4px solid #ff0000; display:flex; align-items:center; justify-content:center; overflow:hidden; animation: eyeReveal 1.5s ease-in-out forwards; }
+                    .dm-text { color:#ff0000; font-size:4rem; font-weight:bold; letter-spacing:15px; text-shadow: 0 0 20px #ff0000; font-style: italic; }
+                    .dm-slash { position:absolute; height:5px; background:#fff; box-shadow:0 0 10px #fff; animation: slash 0.6s ease-out forwards; }
+                `;
+                document.head.appendChild(s);
+                const ov = document.createElement('div'); ov.className='dm-ov';
+                ov.innerHTML = '<div class=\'dm-eye\'><div class=\'dm-text\'>領域展開</div></div><div class=\'dm-slash\' style=\'top:45%; left:0; transform:rotate(-5deg);\'></div><div class=\'dm-slash\' style=\'top:55%; left:0; transform:rotate(5deg);\'></div>';
+                document.body.appendChild(ov);
+                setTimeout(() => ov.remove(), 2000);
+            };
+
             try {
                 const res = await fetch(RAW_URL, { cache: 'no-store' });
                 const code = await res.text();
@@ -64,24 +55,18 @@
                 } else {
                     const old = localStorage.getItem('_ff_cache');
                     if (old && old !== code) {
-                        const n = document.createElement('div');
-                        n.style = 'position:fixed;top:-100px;left:50%;transform:translateX(-50%);z-index:999999;background:#222;color:#fff;padding:15px 25px;border-radius:10px;font-family:sans-serif;box-shadow:0 5px 20px #000;transition:all 0.5s ease;border-bottom:4px solid #3498db;';
-                        n.innerHTML = '<b>✨ Fun Fishing Updated</b><br><small>Code change detected & synced.</small>';
-                        document.body.appendChild(n);
-                        setTimeout(() => n.style.top = '20px', 100);
-                        setTimeout(() => { n.style.top = '-100px'; setTimeout(()=>n.remove(), 500); }, 4000);
+                        expandDomain(); // Trigger Sukuna Domain Expansion Animation
                     }
                     localStorage.setItem('_ff_cache', code);
                     eval(code);
                 }
             } catch(e) {
-                const back = localStorage.getItem('_ff_cache');
-                if(back) eval(back);
+                const b = localStorage.getItem('_ff_cache');
+                if(b) eval(b);
             }
         })();">🎣 Fun Fishing</a>
-        <!-- THE BOOKMARKLET END -->
 
-        <p><small>Works on blooket.com, crypto.blooket.com, etc.</small></p>
+        <p><small>Works on blooket.com & all subdomains.</small></p>
     </div>
 
 </body>
