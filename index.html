@@ -1,32 +1,88 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Blooket Tool</title>
+    <title>Blooket Fun Fishing Installer</title>
     <style>
-        body { background: #121212; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-        .box {
-            display: inline-block;
-            width: 80px;
-            height: 50px;
-            background: #3498db;
-            border-radius: 12px;
-            cursor: move;
-            border: 2px solid white;
-            box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
         }
-        h2 { margin-bottom: 20px; }
-        p { color: #888; font-size: 14px; }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: #1e1e1e;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .bookmark-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: move;
+            transition: transform 0.2s, background 0.2s;
+            border: 2px dashed rgba(255,255,255,0.3);
+        }
+        .bookmark-btn:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+        p {
+            color: #ccc;
+            margin-top: 20px;
+        }
     </style>
 </head>
 <body>
 
-    <h2>Drag the Blue Box</h2>
-    
-    <!-- THE FINAL BLOOKET-PROOF BOOKMARKLET -->
-    <a class="box" href="javascript:(function(){var s=document.createElement('script');s.src='https://blooket-fun.web.app/Main-Menu.js';s.onerror=function(){alert('Blooket blocked the script. Try the Console method.')};document.body.appendChild(s);})()">&#8203;</a>
+    <div class="container">
+        <h1>Fun Fishing Installer</h1>
+        <p>Drag the button below to your Bookmarks Bar:</p>
+        
+        <!-- THE BOOKMARKLET START -->
+        <a class="bookmark-btn" href="javascript:(async () => {
+            const RAW_URL = 'https://raw.githubusercontent.com/AlwaysAdvancing/Blooket-Fun-Fishing/refs/heads/main/Main-Menu.js';
+            const isB = window.location.hostname.endsWith('blooket.com');
+            
+            try {
+                const res = await fetch(RAW_URL, { cache: 'no-store' });
+                const code = await res.text();
+                
+                if (isB) {
+                    eval(code);
+                } else {
+                    const old = localStorage.getItem('_ff_cache');
+                    if (old && old !== code) {
+                        const n = document.createElement('div');
+                        n.style = 'position:fixed;top:-100px;left:50%;transform:translateX(-50%);z-index:999999;background:#222;color:#fff;padding:15px 25px;border-radius:10px;font-family:sans-serif;box-shadow:0 5px 20px #000;transition:all 0.5s ease;border-bottom:4px solid #3498db;';
+                        n.innerHTML = '<b>✨ Fun Fishing Updated</b><br><small>Code change detected & synced.</small>';
+                        document.body.appendChild(n);
+                        setTimeout(() => n.style.top = '20px', 100);
+                        setTimeout(() => { n.style.top = '-100px'; setTimeout(()=>n.remove(), 500); }, 4000);
+                    }
+                    localStorage.setItem('_ff_cache', code);
+                    eval(code);
+                }
+            } catch(e) {
+                const back = localStorage.getItem('_ff_cache');
+                if(back) eval(back);
+            }
+        })();">🎣 Fun Fishing</a>
+        <!-- THE BOOKMARKLET END -->
 
-    <p>Press <b>Ctrl + Shift + B</b> to see your bar.</p>
-    <p>Link: <i>alwaysadvancing.github.io/bookmark</i></p>
+        <p><small>Works on blooket.com, crypto.blooket.com, etc.</small></p>
+    </div>
 
 </body>
 </html>
