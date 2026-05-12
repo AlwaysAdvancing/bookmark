@@ -6,41 +6,82 @@
     <title>Blooket Fun Fishing</title>
     <style>
         body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; color: white; font-family: 'Segoe UI', sans-serif; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        
-        /* The UI that appears after animation */
+
+        /* --- THE SUKUNA CUT-IN ANIMATION --- */
+        #overlay {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #000; display: flex; align-items: center; justify-content: center;
+        }
+
+        .cut-in-bar {
+            width: 100%; height: 0; background: #000;
+            border-top: 2px solid #500; border-bottom: 2px solid #500;
+            position: relative; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; animation: openBar 0.4s cubic-bezier(0.85, 0, 0.15, 1) forwards;
+        }
+
+        /* The "Face" Silhouette */
+        .sukuna-face {
+            position: relative; width: 400px; height: 250px;
+            filter: drop-shadow(0 0 15px #ff0000);
+            opacity: 0; animation: fadeIn 0.3s 0.3s forwards;
+        }
+
+        /* The 4 Glowing Eyes */
+        .eye {
+            position: absolute; width: 50px; height: 20px;
+            background: #ff0000; border-radius: 100% 0% 100% 0%;
+            box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            transform: rotate(-15deg);
+        }
+        .eye.top-l { top: 40px; left: 80px; }
+        .eye.top-r { top: 40px; right: 80px; transform: scaleX(-1) rotate(-15deg); }
+        .eye.bot-l { top: 80px; left: 100px; width: 45px; height: 15px; opacity: 0.8; }
+        .eye.bot-r { top: 80px; right: 100px; width: 45px; height: 15px; opacity: 0.8; transform: scaleX(-1) rotate(-15deg); }
+
+        /* The Sharp Grin */
+        .mouth {
+            position: absolute; bottom: 40px; left: 50%;
+            width: 120px; height: 40px; border-bottom: 4px solid #ff0000;
+            border-radius: 0 0 50% 50%; transform: translateX(-50%);
+            filter: drop-shadow(0 0 10px #ff0000);
+        }
+
+        .kanji {
+            position: absolute; color: #ff0000; font-size: 4rem; font-weight: bold;
+            letter-spacing: 20px; text-shadow: 0 0 20px #ff0000;
+            opacity: 0; animation: zoomIn 0.4s 0.6s forwards;
+            font-family: serif; pointer-events: none;
+        }
+
+        @keyframes openBar { to { height: 350px; } }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes zoomIn { from { transform: scale(2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* --- THE UI --- */
         #installer-ui { text-align: center; opacity: 0; transition: opacity 1s; z-index: 10; }
-        h1 { font-size: 2.5rem; letter-spacing: 2px; margin-bottom: 5px; color: #fff; }
+        h1 { font-size: 2.5rem; letter-spacing: 2px; margin-bottom: 5px; }
         .sub-text { color: #ff0000; font-weight: bold; letter-spacing: 4px; margin-bottom: 30px; }
         
-        /* Minimalist Bookmark Button */
         .bookmark-btn {
             display: inline-block; padding: 20px 60px; background: transparent; color: #fff;
             text-decoration: none; font-weight: bold; border: 2px solid #ff0000;
             font-size: 1.2rem; cursor: move; transition: 0.3s;
-            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
         }
         .bookmark-btn:hover { background: #ff0000; box-shadow: 0 0 30px #ff0000; }
-
-        /* SUKUNA DOMAIN ANIMATION CSS */
-        #overlay { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: #000; }
-        .eye-bar { width: 100%; height: 0; background: #000; border-top: 3px solid #ff0000; border-bottom: 3px solid #ff0000; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
-        .kanji { color: #ff0000; font-size: 5rem; font-weight: bold; letter-spacing: 20px; text-shadow: 0 0 20px #ff0000; opacity: 0; transform: scale(1.5); }
-        .slash { position: absolute; width: 200%; height: 3px; background: #fff; box-shadow: 0 0 10px #fff; transform: rotate(-15deg); left: -200%; }
-
-        @keyframes openEye { to { height: 200px; } }
-        @keyframes zoomKanji { to { opacity: 1; transform: scale(1); } }
-        @keyframes slashAnim { to { left: 200%; } }
-
-        .active .eye-bar { animation: openEye 0.6s cubic-bezier(0.85, 0, 0.15, 1) forwards; }
-        .active .kanji { animation: zoomKanji 0.4s 0.3s ease-out forwards; }
-        .active .slash { animation: slashAnim 0.4s 0.2s ease-out forwards; }
     </style>
 </head>
-<body class="active">
+<body>
 
     <div id="overlay">
-        <div class="eye-bar">
-            <div class="slash"></div>
+        <div class="cut-in-bar">
+            <div class="sukuna-face">
+                <div class="eye top-l"></div>
+                <div class="eye top-r"></div>
+                <div class="eye bot-l"></div>
+                <div class="eye bot-r"></div>
+                <div class="mouth"></div>
+            </div>
             <div class="kanji">領域展開</div>
         </div>
     </div>
@@ -50,26 +91,23 @@
         <div class="sub-text">DOMAIN EXPANSION</div>
         <p style="color:#666">Drag the box below to your bookmarks bar</p>
         
-        <!-- BOOKMARKLET START -->
-        <!-- Note: the text is just "🎣" to satisfy the 'no name' request -->
-        <a class="bookmark-btn" href="javascript:(async%20()%20=>%20{try{const%20r=await%20fetch('https://cdn.jsdelivr.net/gh/AlwaysAdvancing/Blooket-Fun-Fishing@main/Main-Menu.js',{cache:'no-store'});if(!r.ok)throw%20new%20Error();const%20c=await%20r.text();eval(c);}catch(e){alert('Failed%20to%20load%20script.%20Make%20sure%20you%20are%20on%20Blooket!');}})();">🎣 </a>
-        <!-- BOOKMARKLET END -->
+        <!-- FIX: Bookmarklet with encoded URI and JSDelivr CDN to prevent Fetch errors -->
+        <a class="bookmark-btn" href="javascript:(async%20()%20=>%20{try{const%20r=await%20fetch('https://cdn.jsdelivr.net/gh/AlwaysAdvancing/Blooket-Fun-Fishing@main/Main-Menu.js',{cache:'no-store'});const%20c=await%20r.text();eval(c);}catch(e){alert('Failed%20to%20load%20script.');}})();">🎣 </a>
     </div>
 
     <script>
         window.onload = () => {
+            // Sequence: Show animation -> Fade out -> Show UI
             setTimeout(() => {
                 const overlay = document.getElementById('overlay');
                 const ui = document.getElementById('installer-ui');
-                
-                overlay.style.transition = "opacity 0.8s";
+                overlay.style.transition = "opacity 0.6s ease-out";
                 overlay.style.opacity = "0";
-                
                 setTimeout(() => {
                     overlay.style.display = 'none';
                     ui.style.opacity = "1";
-                }, 800);
-            }, 1800);
+                }, 600);
+            }, 2200);
         };
     </script>
 </body>
